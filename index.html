@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tik Tak Top Course</title>
+    
+    <!-- Bootstrap & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root{
+            --primary:#2563eb;
+            --secondary:#7c3aed;
+            --bg:#f8fafc;
+            --dark:#0f172a;
+            --gradient: linear-gradient(135deg,var(--primary),var(--secondary));
+        }
+        
+        /* Base */
+        body{
+            font-family:'Poppins',sans-serif;
+            background:var(--bg);
+            color:#1e293b;
+            margin:0;
+            padding-top: 76px; /* Untuk navbar fixed */
+        }
+        
+        a{text-decoration:none;}
+        
+        /* ===== STYLING LOGO SHIELD ===== */
+        .logo-container {
+            position: relative;
+            width: 55px;
+            height: 55px;
+        }
+
+        .logo-shield {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.25);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border-radius: 18px 18px 18px 5px; /* Shield shape */
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+
+        /* Glow effect around shield */
+        .logo-shield::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed, #ec4899);
+            border-radius: 20px 20px 20px 7px;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            filter: blur(8px);
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            padding: 8px;
+            transition: all 0.3s ease;
+            filter: brightness(1.1) contrast(1.1) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+        }
+
+        /* Shield badge/crown */
+        .logo-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 16px;
+            height: 16px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 3px 10px rgba(245, 158, 11, 0.4);
+            animation: shieldPulse 2s infinite;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-badge::before {
+            content: '✓';
+            color: white;
+            font-size: 8px;
+            font-weight: bold;
+        }
+
+        /* Shine effect on shield */
+        .logo-shield::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.15) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(45deg);
+            transition: all 0.8s ease;
+        }
+
+        /* ===== HOVER EFFECTS FOR SHIELD ===== */
+        .navbar-brand:hover .logo-shield {
+            transform: scale(1.15);
+            box-shadow: 0 12px 35px rgba(37, 99, 235, 0.4);
+            background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+        }
+
+        .navbar-brand:hover .logo-shield::before {
+            opacity: 0.7;
+        }
+
+        .navbar-brand:hover .logo-shield::after {
+            transform: rotate(45deg) translateX(100%);
+        }
+
+        .navbar-brand:hover .logo-img {
+            transform: scale(1.08);
+            filter: brightness(1.2) contrast(1.2) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+        }
+
+        .navbar-brand:hover .logo-badge {
+            animation: shieldPulseFast 1s infinite;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        }
+
+        @keyframes shieldPulse {
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 0 3px 10px rgba(245, 158, 11, 0.4);
+            }
+            50% { 
+                transform: scale(1.2); 
+                box-shadow: 0 6px 18px rgba(245, 158, 11, 0.6);
+            }
+        }
+
+        @keyframes shieldPulseFast {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* ===== BRAND TEXT STYLING ===== */
+        .brand-content {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+            margin-left: 8px;
+        }
+
+        .brand-main {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e40af, #5b21b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            text-shadow: 0 3px 6px rgba(30, 64, 175, 0.15);
+            position: relative;
+        }
+
+        .brand-main::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #2563eb, #7c3aed, transparent);
+            border-radius: 2px;
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .brand-sub {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: -3px;
+            opacity: 0.9;
+        }
+
+        /* ===== HOVER EFFECTS FOR BRAND ===== */
+        .navbar-brand:hover .brand-main {
+            background: linear-gradient(135deg, #1e3a8a, #4c1d95);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar-brand:hover .brand-main::after {
+            transform: scaleX(1);
+        }
+
+        .navbar-brand:hover .brand-sub {
+            color: #475569;
+            opacity: 1;
+        }
+
+        /* ===== NAVBAR CONTAINER ===== */
+        .navbar-brand {
+            padding: 8px 12px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .navbar-brand:hover {
+            background: rgba(255, 255, 255, 1);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.1);
+            border-color: rgba(203, 213, 225, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* ===== NAV LINK STYLING - SEMUA SAMA ===== */
+        .nav-link {
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            color: #475569 !important;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            background: rgba(248, 250, 252, 0.8);
+            border: 1px solid #e2e8f0;
+            margin: 0 5px;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(37, 99, 235, 0.08);
+            color: #2563eb !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+            border-color: #c7d2fe;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white !important;
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+            border-color: transparent;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 992px) {
+            .navbar-nav {
+                padding: 20px 0;
+                gap: 10px !important;
+            }
+            
+            .nav-link {
+                margin: 5px 0;
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+                padding: 12px 20px;
+            }
+            
+            .navbar-brand {
+                padding: 6px 10px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .brand-main {
+                font-size: 1.4rem;
+            }
+            
+            .brand-sub {
+                font-size: 0.7rem;
+                letter-spacing: 1.5px;
+            }
+            
+            .logo-container {
+                width: 48px;
+                height: 48px;
+            }
+            
+            .logo-shield {
+                padding: 4px;
+                border-radius: 15px 15px 15px 4px;
+            }
+            
+            .logo-img {
+                width: 36px;
+                height: 36px;
+                padding: 6px;
+            }
+            
+            .logo-badge {
+                width: 14px;
+                height: 14px;
+                top: -4px;
+                right: -4px;
+            }
+            
+            .nav-link {
+                padding: 10px 16px;
+                font-size: 0.95rem;
+            }
+        }
+        
+        /* Hero */
+        .hero{
+            padding:120px 0 80px;
+            background:
+                radial-gradient(circle at top right, rgba(124,58,237,.18), transparent),
+                radial-gradient(circle at top left, rgba(37,99,235,.18), transparent);
+            overflow:hidden;
+        }
+        
+        .hero img{
+            max-width:100%;
+            border-radius:24px;
+            transition:.8s;
+            box-shadow:0 30px 70px rgba(0,0,0,.15);
+        }
+        
+        .hero img:hover{
+            transform: scale(1.02);
+            box-shadow:0 50px 120px rgba(37,99,235,.25);
+        }
+        
+        .btn-gradient{
+            background: var(--gradient);
+            color:white;
+            border:none;
+            padding:12px 30px;
+            border-radius:12px;
+            transition: all .4s;
+        }
+        
+        .btn-gradient:hover{
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(37,99,235,.4);
+        }
+        
+        /* Card soft */
+        .card-soft{
+            border:none;
+            border-radius:24px;
+            background:white;
+            box-shadow:0 25px 60px rgba(0,0,0,.08);
+            transition:.45s;
+            height:100%;
+        }
+        
+        .card-soft:hover{
+            transform:translateY(-10px);
+            box-shadow:0 45px 100px rgba(37,99,235,.25);
+        }
+        
+        /* Section divider */
+        .section-divider{
+            width:80px;
+            height:4px;
+            background:var(--gradient);
+            border-radius:10px;
+            margin:20px auto 40px;
+        }
+        
+        /* Fade animations */
+        .fade-up{
+            opacity:0;
+            transform:translateY(40px);
+            transition:.9s;
+        }
+        
+        .fade-up.show{
+            opacity:1;
+            transform:none;
+        }
+        
+        .fade-left{
+            opacity:0;
+            transform:translateX(-50px);
+            transition:.9s;
+        }
+        
+        .fade-left.show{
+            opacity:1;
+            transform:none;
+        }
+        
+        .fade-right{
+            opacity:0;
+            transform:translateX(50px);
+            transition:.9s;
+        }
+        
+        .fade-right.show{
+            opacity:1;
+            transform:none;
+        }
+        
+        /* Counter */
+        .counter{
+            font-size:42px;
+            font-weight:700;
+            color:var(--primary);
+            margin-bottom:10px;
+        }
+        
+        /* CTA */
+        .cta{
+            background:var(--gradient);
+            color:white;
+            padding:60px 0;
+            text-align:center;
+        }
+        
+        .cta .btn{
+            background:white;
+            color:var(--primary);
+            min-width:200px;
+            padding:12px 30px;
+            border-radius:12px;
+            transition:.4s;
+        }
+        
+        .cta .btn:hover{
+            transform:translateY(-3px);
+            box-shadow:0 15px 30px rgba(0,0,0,.2);
+        }
+        
+        /* FOOTER STYLES - DISELARASKAN */
+        footer {
+            background: var(--dark);
+            color: #cbd5e1;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo-img {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .footer-logo-text h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+        
+        .footer-logo-text p {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+        
+        .footer-about p {
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .footer-heading {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            border-radius: 2px;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .footer-links a i {
+            font-size: 14px;
+            color: #60a5fa;
+        }
+        
+        /* Dropdown Menu Layanan */
+        .dropdown-footer {
+            position: relative;
+        }
+        
+        .dropdown-footer .dropdown-toggle {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            padding: 0;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .dropdown-footer .dropdown-toggle:hover {
+            color: white;
+        }
+        
+        .dropdown-footer .dropdown-menu {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 10px;
+            min-width: 200px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .dropdown-footer .dropdown-item {
+            color: #cbd5e1;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .dropdown-footer .dropdown-item:hover {
+            background: #2563eb;
+            color: white;
+        }
+        
+        .contact-info {
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: #94a3b8;
+        }
+        
+        .contact-item i {
+            color: #60a5fa;
+            font-size: 18px;
+            margin-top: 3px;
+            min-width: 20px;
+        }
+        
+        .contact-item a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+        
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: #1e293b;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            border: 1px solid #334155;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            border-color: transparent;
+        }
+        
+        .social-icon.facebook:hover { background: linear-gradient(135deg, #1877F2, #0d65c2); }
+        .social-icon.instagram:hover { background: linear-gradient(135deg, #E4405F, #C13584); }
+        .social-icon.tiktok:hover { background: linear-gradient(135deg, #000000, #25F4EE); }
+        .social-icon.youtube:hover { background: linear-gradient(135deg, #FF0000, #CC0000); }
+        .social-icon.whatsapp:hover { background: linear-gradient(135deg, #25D366, #128C7E); }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Footer */
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .footer-heading {
+                font-size: 1.1rem;
+            }
+            
+            footer {
+                padding: 40px 0 20px;
+                margin-top: 60px;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 66px;
+            }
+            
+            .hero {
+                padding:100px 0 60px;
+            }
+            
+            .counter {
+                font-size:32px;
+            }
+            
+            .card-soft {
+                margin-bottom:20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar Modern dengan Logo Shield dan Menu Layanan -->
+<nav class="navbar navbar-expand-lg fixed-top py-3">
+    <div class="container">
+        <!-- Logo + Brand dengan Logo Shield -->
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-3" href="index.html">
+            <!-- Logo Container dengan Shield -->
+            <div class="logo-container position-relative">
+                <div class="logo-shield">
+                    <img src="https://cdn-icons-png.flaticon.com/512/869/869869.png" 
+                         alt="Tik Tak Top Logo" 
+                         width="44" 
+                         height="44"
+                         class="logo-img">
+                </div>
+                <div class="logo-badge"></div>
+            </div>
+            
+            <!-- Brand Text dengan Desain Modern -->
+            <div class="brand-content">
+                <span class="brand-main">Tik Tak Top</span>
+                <span class="brand-sub">Course</span>
+            </div>
+        </a>
+        
+        <!-- Navbar Toggler -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <!-- Menu Items dengan Layanan Dropdown -->
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto gap-lg-2 align-items-lg-center">
+                <li class="nav-item">
+                    <a class="nav-link active" href="index.html">
+                        <i class="bi bi-house-door me-2"></i>Home
+                    </a>
+                </li>
+                
+                <!-- Menu Layanan dengan Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="about.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-gear me-2"></i>Layanan
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><h6 class="dropdown-header">Pilihan Layanan</h6></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center" href="register.html">
+                                <i class="bi bi-person-plus me-2 text-primary"></i>
+                                <div>
+                                    <strong>Pendaftaran Anggota</strong>
+                                    <small class="d-block text-muted">Daftar menjadi anggota kursus</small>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center" href="about.html">
+                                <i class="bi bi-info-circle me-2 text-success"></i>
+                                <div>
+                                    <strong>Informasi Layanan</strong>
+                                    <small class="d-block text-muted">Detail layanan yang tersedia</small>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link" href="kelas.html">
+                        <i class="bi bi-laptop me-2"></i>Program
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 fade-left">
+                <h1 class="fw-bold display-5 mb-3">Selamat Datang di<br>
+                <span class="text-primary">Tik Tak Top Course</span></h1>
+                <p class="lead mb-4">
+                    Kursus komputer modern dengan pembelajaran praktis dan relevan dengan kebutuhan industri digital. 
+                    Tingkatkan skill Anda untuk bersaing di era teknologi.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="register.html" class="btn btn-gradient btn-lg">Daftar Sekarang</a>
+                    <a href="kelas.html" class="btn btn-outline-primary btn-lg">Lihat Program</a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center fade-right mt-5 mt-lg-0">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f" 
+                     alt="Kelas Komputer" 
+                     class="img-fluid rounded-4">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Trust -->
+<section class="py-5 bg-white">
+    <div class="container text-center">
+        <h3 class="fw-bold mb-4 fade-up">Mengapa Memilih Kami?</h3>
+        <div class="row g-4">
+            <div class="col-md-4 fade-up">
+                <div class="card-soft p-4">
+                    <i class="bi bi-patch-check display-4 text-primary mb-3"></i>
+                    <h5 class="fw-bold">Mentor Berpengalaman</h5>
+                    <p class="text-muted">Dibimbing oleh praktisi industri dengan pengalaman bertahun-tahun</p>
+                </div>
+            </div>
+            <div class="col-md-4 fade-up">
+                <div class="card-soft p-4">
+                    <i class="bi bi-lightning display-4 text-warning mb-3"></i>
+                    <h5 class="fw-bold">Kurikulum Update</h5>
+                    <p class="text-muted">Materi selalu diperbarui sesuai perkembangan teknologi terbaru</p>
+                </div>
+            </div>
+            <div class="col-md-4 fade-up">
+                <div class="card-soft p-4">
+                    <i class="bi bi-award display-4 text-success mb-3"></i>
+                    <h5 class="fw-bold">Sertifikat Kelulusan</h5>
+                    <p class="text-muted">Dapatkan sertifikat resmi yang diakui oleh dunia industri</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Alur Belajar -->
+<section class="py-5">
+    <div class="container text-center">
+        <h2 class="fw-bold fade-up">Alur Belajar</h2>
+        <div class="section-divider fade-up"></div>
+        <div class="row g-4">
+            <div class="col-md-3 fade-left">
+                <div class="card-soft p-4">
+                    <i class="bi bi-pencil-square display-5 text-primary mb-3"></i>
+                    <h6 class="fw-bold">Daftar Online</h6>
+                    <p class="small text-muted">Pendaftaran mudah melalui website</p>
+                </div>
+            </div>
+            <div class="col-md-3 fade-up">
+                <div class="card-soft p-4">
+                    <i class="bi bi-journal-check display-5 text-success mb-3"></i>
+                    <h6 class="fw-bold">Pilih Program</h6>
+                    <p class="small text-muted">Pilih kelas sesuai minat dan kebutuhan</p>
+                </div>
+            </div>
+            <div class="col-md-3 fade-up">
+                <div class="card-soft p-4">
+                    <i class="bi bi-laptop display-5 text-warning mb-3"></i>
+                    <h6 class="fw-bold">Belajar & Praktik</h6>
+                    <p class="small text-muted">Kombinasi teori dan praktik langsung</p>
+                </div>
+            </div>
+            <div class="col-md-3 fade-right">
+                <div class="card-soft p-4">
+                    <i class="bi bi-award display-5 text-danger mb-3"></i>
+                    <h6 class="fw-bold">Sertifikat</h6>
+                    <p class="small text-muted">Dapatkan sertifikat kelulusan</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistik -->
+<section class="py-5 bg-white">
+    <div class="container text-center">
+        <h3 class="fw-bold mb-5 fade-up">Kami Sudah Dipercaya Oleh</h3>
+        <div class="row g-4">
+            <div class="col-md-3 fade-left">
+                <div class="counter" data-target="500">0</div>
+                <p>Peserta Aktif</p>
+            </div>
+            <div class="col-md-3 fade-up">
+                <div class="counter" data-target="5">0</div>
+                <p>Program Unggulan</p>
+            </div>
+            <div class="col-md-3 fade-up">
+                <div class="counter" data-target="15">0</div>
+                <p>Instruktur Profesional</p>
+            </div>
+            <div class="col-md-3 fade-right">
+                <div class="counter" data-target="5">0</div>
+                <p>Tahun Pengalaman</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimoni -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="fw-bold text-center fade-up">Apa Kata Peserta</h2>
+        <div class="section-divider fade-up"></div>
+        <div class="row g-4">
+            <div class="col-md-6 fade-left">
+                <div class="card-soft p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-quote display-6 text-primary me-3"></i>
+                        <div>
+                            <p class="fst-italic mb-1">"Materinya jelas dan langsung praktik. Mentor sangat membantu dalam memahami konsep yang sulit."</p>
+                            <strong>— Andi Santoso</strong><br>
+                            <small class="text-muted">Web Programming Batch 2024</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 fade-right">
+                <div class="card-soft p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-quote display-6 text-primary me-3"></i>
+                        <div>
+                            <p class="fst-italic mb-1">"Belajarnya nyaman dan mentornya ramah. Setelah lulus langsung bisa diterapkan di pekerjaan."</p>
+                            <strong>— Siti Rahmawati</strong><br>
+                            <small class="text-muted">Data Analysis Batch 2024</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <div class="container fade-up">
+        <h2 class="fw-bold mb-3">Siap Bergabung Dengan Kami?</h2>
+        <p class="mb-4">Ratusan peserta sudah memulai perjalanan belajar mereka dan berhasil meningkatkan karir.</p>
+        <a href="kelas.html" class="btn btn-lg me-3">Lihat Program</a>
+        <a href="register.html" class="btn btn-lg">Daftar Sekarang</a>
+    </div>
+</section>
+
+<!-- Footer Lengkap -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-grid">
+            <!-- Kolom 1: Logo & Tentang -->
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <div class="footer-logo-img">
+                        <i class="bi bi-laptop"></i>
+                    </div>
+                    <div class="footer-logo-text">
+                        <h3>Tik Tak Top Course</h3>
+                        <p>Pusat Kursus Digital Terbaik</p>
+                    </div>
+                </div>
+                <div class="footer-about">
+                    <p>Tik Tak Top Course adalah lembaga kursus teknologi terpercaya yang telah meluluskan ratusan siswa dengan kemampuan digital siap kerja.</p>
+                </div>
+                <div class="social-icons">
+                    <a href="#" class="social-icon facebook" title="Facebook">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                    <a href="#" class="social-icon instagram" title="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a href="#" class="social-icon tiktok" title="TikTok">
+                        <i class="bi bi-tiktok"></i>
+                    </a>
+                    <a href="#" class="social-icon youtube" title="YouTube">
+                        <i class="bi bi-youtube"></i>
+                    </a>
+                    <a href="#" class="social-icon whatsapp" title="WhatsApp">
+                        <i class="bi bi-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Kolom 2: Menu Layanan dengan Dropdown -->
+            <div class="footer-col">
+                <h4 class="footer-heading">Menu Layanan</h4>
+                <div class="dropdown-footer">
+                    <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Pilih Layanan Kami <i class="bi bi-chevron-down ms-2"></i>
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-code-slash me-2"></i>Konsultasi Teknologi</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-laptop me-2"></i>Pelatihan Perusahaan</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-person-video3 me-2"></i>Mentoring Privat</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-briefcase me-2"></i>Penempatan Kerja</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-award me-2"></i>Sertifikasi Kompetensi</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-headset me-2"></i>Support Teknis</a></li>
+                    </ul>
+                </div>
+                
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="bi bi-house-door"></i> Beranda</a></li>
+                    <li><a href="kelas.html"><i class="bi bi-laptop"></i> Program Kelas</a></li>
+                    <li><a href="about.html"><i class="bi bi-info-circle"></i> Tentang Kami</a></li>
+                    <li><a href="register.html"><i class="bi bi-person-plus"></i> Pendaftaran</a></li>
+                </ul>
+            </div>
+            
+            <!-- Kolom 3: Kontak & Alamat -->
+            <div class="footer-col">
+                <h4 class="footer-heading">Kontak & Alamat</h4>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="bi bi-geo-alt"></i>
+                        <div>
+                            <strong>Alamat Kantor</strong><br>
+                            Jl. Teknologi No. 10, Kel. Digital,<br>
+                            Kec. Modern, Jakarta 12345
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="bi bi-telephone"></i>
+                        <div>
+                            <strong>Telepon</strong><br>
+                            <a href="tel:+62211234567">(021) 123-4567</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="bi bi-whatsapp"></i>
+                        <div>
+                            <strong>WhatsApp</strong><br>
+                            <a href="https://wa.me/6281234567890">0812-3456-7890</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="bi bi-envelope"></i>
+                        <div>
+                            <strong>Email</strong><br>
+                            <a href="mailto:info@tiktaktop.com">info@tiktaktop.com</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="bi bi-clock"></i>
+                        <div>
+                            <strong>Jam Operasional</strong><br>
+                            Senin - Jumat: 08:00 - 21:00<br>
+                            Sabtu - Minggu: 09:00 - 17:00
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Kolom 4: Program Unggulan -->
+            <div class="footer-col">
+                <h4 class="footer-heading">Program Unggulan</h4>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="bi bi-code-square"></i> Web Development</a></li>
+                    <li><a href="#"><i class="bi bi-python"></i> Data Science Python</a></li>
+                    <li><a href="#"><i class="bi bi-bar-chart-line"></i> Data Analysis</a></li>
+                    <li><a href="#"><i class="bi bi-palette"></i> UI/UX Design</a></li>
+                    <li><a href="#"><i class="bi bi-phone"></i> Mobile App Development</a></li>
+                    <li><a href="#"><i class="bi bi-shield-check"></i> Cybersecurity</a></li>
+                </ul>
+                
+                <div class="mt-4">
+                    <div class="contact-item">
+                        <i class="bi bi-shield-check"></i>
+                        <div>
+                            <strong>Terdaftar Resmi</strong><br>
+                            <small>Dinas Pendidikan No. 123/DIKBUD/2024</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Copyright -->
+        <div class="copyright">
+            <p>&copy; 2025 Tik Tak Top Course. All rights reserved. | <a href="#" class="text-primary">Privacy Policy</a> | <a href="#" class="text-primary">Terms of Service</a></p>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Debug: Check if script is running
+    console.log("Home page loaded successfully");
+    
+    // Fade animations
+    const items = document.querySelectorAll('.fade-up, .fade-left, .fade-right');
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if(e.isIntersecting) e.target.classList.add('show');
+        });
+    }, {threshold: .2});
+    
+    items.forEach(i => obs.observe(i));
+    
+    // Counter animation
+    document.querySelectorAll('.counter').forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        let current = 0;
+        const increment = Math.ceil(target / 60);
+        
+        const timer = setInterval(() => {
+            current += increment;
+            if(current >= target) {
+                counter.textContent = target + '+';
+                clearInterval(timer);
+            } else {
+                counter.textContent = current;
+            }
+        }, 30);
+    });
+    
+    // SIMPLE Navbar active state - no complex logic
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log("DOM loaded - setting active state");
+        
+        // For home page, just set home as active
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === 'index.html' && link.textContent.includes('Home')) {
+                link.classList.add('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
